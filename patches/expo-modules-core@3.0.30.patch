@@ -1,0 +1,25 @@
+diff --git a/android/build.gradle b/android/build.gradle
+index 80cee5d82381c6972202e0db3089d3c98b0b8f9d..48faf20e9b39f29d0fa78c63300ebe3dc30249e1 100644
+--- a/android/build.gradle
++++ b/android/build.gradle	
+@@ -101,6 +101,7 @@ android {
+ 
+   externalNativeBuild {
+     cmake {
++      version = System.getenv("CMAKE_VERSION") ?: "3.22.1"
+       path "CMakeLists.txt"
+     }
+   }
+diff --git a/android/src/fabric/CMakeLists.txt b/android/src/fabric/CMakeLists.txt
+index 8991ae4816accd9ed2f88185c6dc32276647d3c4..c3e79c7275c31c65a119edfa646e8eccee39f8ee 100644
+--- a/android/src/fabric/CMakeLists.txt
++++ b/android/src/fabric/CMakeLists.txt	
+@@ -9,8 +9,6 @@ add_library(fabric STATIC
+   ${SOURCES}
+ )
+ 
+-target_precompile_headers(fabric PRIVATE ${SRC_DIR}/main/cpp/ExpoHeader.pch)
+-
+ include("${REACT_NATIVE_DIR}/ReactAndroid/cmake-utils/folly-flags.cmake")
+ 
+ target_compile_options(fabric PRIVATE

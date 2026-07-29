@@ -1,0 +1,12 @@
+diff --git a/android/build.gradle b/android/build.gradle
+index 114be81b3e887bf10aaac9da1574a2793eca296b..c6305f0122754201eef5d34286d17c18edf3dce8 100644
+--- a/android/build.gradle
++++ b/android/build.gradle	
+@@ -149,6 +149,7 @@ android {
+     }
+     externalNativeBuild {
+         cmake {
++            version = System.getenv("CMAKE_VERSION") ?: "3.22.1"
+             path "CMakeLists.txt"
+         }
+     }
